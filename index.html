@@ -385,6 +385,43 @@
   .pause:hover { border-color: var(--teal); }
   body.open .pause { display: none; }
 
+  /* Wide tile tucked beside the vertical tiles (Event Recaps) */
+  .tile-span2 { grid-column: span 2; align-self: stretch; display: flex; flex-direction: column; }
+  .tile-span2 .tile-frame { flex: 1; aspect-ratio: auto; min-height: 0; }
+  @media (max-width: 900px) { .tile-span2 { grid-column: 1 / -1; } .tile-span2 .tile-frame { flex: none; aspect-ratio: 16 / 9; } }
+
+  /* Horizontal scroll row (one row, swipe or arrows) */
+  .rail-wrap { position: relative; }
+  .rail { display: grid; align-items: start; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * clamp(10px, 1.4vw, 16px)) / 3 - 24px); gap: clamp(10px, 1.4vw, 16px);
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail > * { scroll-snap-align: start; min-width: 0; }
+  .rail-btn { position: absolute; top: calc((100% - 52px) / 2); transform: translateY(-50%); z-index: 5; width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center; cursor: pointer; background: rgba(6,10,14,.82); border: 1px solid var(--line-2); backdrop-filter: blur(8px); transition: opacity .25s, border-color .2s; }
+  .rail-btn:hover { border-color: var(--teal); }
+  .rail-btn svg { width: 18px; height: 18px; }
+  .rail-btn.prev { left: -14px; } .rail-btn.next { right: -14px; }
+  .rail-btn[hidden] { display: grid; opacity: 0; pointer-events: none; }
+  @media (max-width: 900px) { .rail { grid-auto-columns: calc((100% - clamp(10px, 1.4vw, 16px)) / 2 - 20px); } }
+  @media (max-width: 560px) { .rail { grid-auto-columns: 82%; } .rail-btn { display: none !important; } }
+
+  /* Row titles stay on one line: platform icon moves down beside the subtitle */
+  .rail .tile { position: relative; }
+  .rail .tile-title { position: static; display: block; padding-right: 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rail .tile-sub { padding-right: 26px; }
+  .rail .tile-title > .plat { top: auto; bottom: 3px; right: 0; margin-top: 0; }
+  .rail .tile-title > .plats { top: auto; bottom: 5px; right: 0; margin-top: 0; grid-template-columns: repeat(2, 15px); gap: 5px; }
+  .rail .tile:has(.plats) .tile-title, .rail .tile:has(.plats) .tile-sub { padding-right: 44px; }
+
+  .rail-v { grid-auto-columns: calc((100% - 3 * clamp(10px, 1.4vw, 16px)) / 4 - 18px); }
+  @media (max-width: 900px) { .rail-v { grid-auto-columns: calc((100% - 2 * clamp(10px, 1.4vw, 16px)) / 3 - 16px); } }
+  @media (max-width: 560px) { .rail-v { grid-auto-columns: 58%; } }
+
+  /* Featured wide recap at the start of a vertical row */
+  .rail .tile-span2 { grid-column: span 2; }
+  @media (max-width: 900px) { .rail .tile-span2 { grid-column: span 2; } .rail .tile-span2 .tile-frame { flex: 1; aspect-ratio: auto; } }
+  @media (max-width: 560px) { .rail .tile-span2 { grid-column: span 1; } .rail .tile-span2 .tile-frame { flex: none; aspect-ratio: 4 / 5; } }
+
   /* ---------- Responsive ---------- */
   @media (max-width: 900px) {
     .bar { flex-wrap: wrap; row-gap: 6px; padding-bottom: 6px; }
@@ -551,8 +588,9 @@
         </a>
       </div>
 
-      <h3 class="sub">Brand films</h3>
-      <div class="grid grid-3">
+      <h3 class="sub">Brand Films</h3>
+      <div class="rail-wrap">
+        <div class="rail" tabindex="0" aria-label="Brand films, scroll sideways for more">
         <button class="tile" type="button" data-yt="ld4I4f8DILA" data-start="16">
           <span class="tile-frame"><img src="https://i.ytimg.com/vi/ld4I4f8DILA/hqdefault.jpg" alt="" loading="lazy"></span>
           <span class="tile-title">Farm Lovers Markets</span><span class="tile-sub">Long-form brand feature</span>
@@ -565,10 +603,18 @@
           <span class="tile-frame"><span class="tile-empty">Sanctum Co.</span></span>
           <span class="tile-title">Sanctum Co.</span><span class="tile-sub">Brand film, second cut</span>
         </button>
+        <button class="tile" type="button" data-ig="DX9wqOfygzH" data-wide="1">
+          <span class="tile-frame"><span class="tile-empty">Sanctum Co.</span></span>
+          <span class="tile-title">Sanctum Co.</span><span class="tile-sub">Brand film</span>
+        </button>
+        </div>
+        <button class="rail-btn prev" type="button" aria-label="Previous videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="rail-btn next" type="button" aria-label="More videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
 
-      <h3 class="sub">Restaurant features</h3>
-      <div class="grid grid-3">
+      <h3 class="sub">Restaurant Features</h3>
+      <div class="rail-wrap">
+        <div class="rail" tabindex="0" aria-label="Restaurant features, scroll sideways for more">
         <button class="tile" type="button" data-yt="Yyh1HHAIAQY" data-start="642">
           <span class="tile-frame"><img src="https://i.ytimg.com/vi/Yyh1HHAIAQY/hqdefault.jpg" alt="" loading="lazy"></span>
           <span class="tile-title">Rigo Spanish &amp; Italian Restaurant</span><span class="tile-sub">Slice of Hawaii</span>
@@ -577,14 +623,26 @@
           <span class="tile-frame"><img src="https://i.ytimg.com/vi/A7YNhwUK1ds/hqdefault.jpg" alt="" loading="lazy"></span>
           <span class="tile-title">Carl's OG3 Burger Shop</span><span class="tile-sub">Slice of Hawaii</span>
         </button>
+        <button class="tile" type="button" data-yt="acy0ddABMck" data-start="414">
+          <span class="tile-frame"><img src="https://i.ytimg.com/vi/acy0ddABMck/hqdefault.jpg" alt="" loading="lazy"></span>
+          <span class="tile-title">Attention Meat Lovers!</span><span class="tile-sub">Slice of Hawaii</span>
+        </button>
         <button class="tile" type="button" data-yt="8rJSaUwmXxE" data-start="26">
           <span class="tile-frame"><img src="https://i.ytimg.com/vi/8rJSaUwmXxE/hqdefault.jpg" alt="" loading="lazy"></span>
-          <span class="tile-title">Fine Dining With Ferraris</span><span class="tile-sub">MW Restaurant feature</span>
+          <span class="tile-title">Fine Dining with Ferraris at MW</span><span class="tile-sub">Slice of Hawaii</span>
         </button>
+        <button class="tile" type="button" data-yt="Gyx1r8eghQY" data-start="61">
+          <span class="tile-frame"><img src="https://i.ytimg.com/vi/Gyx1r8eghQY/hqdefault.jpg" alt="" loading="lazy"></span>
+          <span class="tile-title">Best Spanish Tapas at El Cielo</span><span class="tile-sub">Slice of Hawaii</span>
+        </button>
+        </div>
+        <button class="rail-btn prev" type="button" aria-label="Previous videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="rail-btn next" type="button" aria-label="More videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
 
-      <h3 class="sub">Mini documentaries</h3>
-      <div class="grid grid-3">
+      <h3 class="sub">Mini Documentaries</h3>
+      <div class="rail-wrap">
+        <div class="rail" tabindex="0" aria-label="Mini documentaries, scroll sideways for more">
         <button class="tile" type="button" data-yt="OtZvnLbR9Yk" data-start="54">
           <span class="tile-frame"><img src="https://i.ytimg.com/vi/OtZvnLbR9Yk/hqdefault.jpg" alt="" loading="lazy"></span>
           <span class="tile-title">Turmeric Wisdom</span><span class="tile-sub">Behind the Booth</span>
@@ -597,10 +655,34 @@
           <span class="tile-frame"><img src="https://i.ytimg.com/vi/wp8QNhf4y0w/hqdefault.jpg" alt="" loading="lazy"></span>
           <span class="tile-title">Ahiki Acres</span><span class="tile-sub">Behind the Booth</span>
         </button>
+        <button class="tile" type="button" data-yt="Gi5JGGJ0eFQ" data-start="7">
+          <span class="tile-frame"><img src="https://i.ytimg.com/vi/Gi5JGGJ0eFQ/hqdefault.jpg" alt="" loading="lazy"></span>
+          <span class="tile-title">Surfer's Wife Kitchen</span><span class="tile-sub">Behind the Booth</span>
+        </button>
+        <button class="tile" type="button" data-yt="JjjzgRe5nQQ" data-start="11">
+          <span class="tile-frame"><img src="https://i.ytimg.com/vi/JjjzgRe5nQQ/hqdefault.jpg" alt="" loading="lazy"></span>
+          <span class="tile-title">Foundwood</span><span class="tile-sub">Behind the Booth</span>
+        </button>
+        <button class="tile" type="button" data-yt="ZWM8QxuaQPs" data-start="79">
+          <span class="tile-frame"><img src="https://i.ytimg.com/vi/ZWM8QxuaQPs/hqdefault.jpg" alt="" loading="lazy"></span>
+          <span class="tile-title">KinoBees</span><span class="tile-sub">Behind the Booth</span>
+        </button>
+        </div>
+        <button class="rail-btn prev" type="button" aria-label="Previous videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="rail-btn next" type="button" aria-label="More videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
 
-      <h3 class="sub">Music videos</h3>
-      <div class="grid grid-3">
+      <h3 class="sub">Music Videos</h3>
+      <div class="rail-wrap">
+        <div class="rail" tabindex="0" aria-label="Music videos, scroll sideways for more">
+        <button class="tile" type="button" data-yt="sEPmmKJWlus">
+          <span class="tile-frame"><img src="https://i.ytimg.com/vi/sEPmmKJWlus/hqdefault.jpg" alt="" loading="lazy"></span>
+          <span class="tile-title">Get Like Me</span><span class="tile-sub">Yung Chow</span>
+        </button>
+        <button class="tile" type="button" data-yt="vYHAOoc5wlo">
+          <span class="tile-frame"><img src="https://i.ytimg.com/vi/vYHAOoc5wlo/hqdefault.jpg" alt="" loading="lazy"></span>
+          <span class="tile-title">808 Area</span><span class="tile-sub">Yung Chow &amp; Shundre Da Persona</span>
+        </button>
         <button class="tile" type="button" data-yt="N1z8_66Gvh4">
           <span class="tile-frame"><img src="https://i.ytimg.com/vi/N1z8_66Gvh4/hqdefault.jpg" alt="" loading="lazy"></span>
           <span class="tile-title">Red Light</span><span class="tile-sub">Yung Chow</span>
@@ -609,27 +691,76 @@
           <span class="tile-frame"><img src="https://i.ytimg.com/vi/JNcgShibW7k/hqdefault.jpg" alt="" loading="lazy"></span>
           <span class="tile-title">Smoked Out</span><span class="tile-sub">Yung Chow &amp; Chase</span>
         </button>
+        </div>
+        <button class="rail-btn prev" type="button" aria-label="Previous videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="rail-btn next" type="button" aria-label="More videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
 
-      <h3 class="sub">Short-form &amp; social reels</h3>
-      <div class="grid grid-4">
+      <h3 class="sub">Short-Form &amp; Social Reels</h3>
+      <div class="rail-wrap">
+        <div class="rail rail-v" tabindex="0" aria-label="Short-form reels, scroll sideways for more">
         <button class="tile tile-v" type="button" data-ig="DagVxgcydms"><span class="tile-frame"><span class="tile-empty">Heat Pushers</span></span><span class="tile-title">Heat Pushers</span><span class="tile-sub">Reel</span></button>
         <button class="tile tile-v" type="button" data-ig="DWU9mESD_s_"><span class="tile-frame"><span class="tile-empty">Sanctum Co.</span></span><span class="tile-title">Sanctum Co.</span><span class="tile-sub">Reel</span></button>
         <button class="tile tile-v" type="button" data-ig="DYjIuzFR-0-" data-platforms="instagram,tiktok,x,youtube"><span class="tile-frame"><span class="tile-empty">Cucina Moon</span></span><span class="tile-title">Cucina Moon</span><span class="tile-sub">Reel</span></button>
         <button class="tile tile-v" type="button" data-ig="DaB-Pj2xpbx" data-platforms="instagram,tiktok,x,youtube"><span class="tile-frame"><span class="tile-empty">Supreme Dumplings</span></span><span class="tile-title">Supreme Dumplings</span><span class="tile-sub">Reel</span></button>
+        <button class="tile tile-v" type="button" data-ig="DggrDI4xUkA" data-platforms="instagram,tiktok,x,youtube"><span class="tile-frame"><span class="tile-empty">E Chicken Pizza Boys</span></span><span class="tile-title">E Chicken Pizza Boys</span><span class="tile-sub">Reel</span></button>
+        <button class="tile tile-v" type="button" data-ig="Df8fhcPxMBd" data-platforms="instagram,tiktok,x,youtube"><span class="tile-frame"><span class="tile-empty">Da Crispy Chickpea</span></span><span class="tile-title">Da Crispy Chickpea</span><span class="tile-sub">Reel</span></button>
+        <button class="tile tile-v" type="button" data-ig="DduzS-Lx1Ns" data-platforms="instagram,tiktok,x,youtube"><span class="tile-frame"><span class="tile-empty">Tanja's Tacos</span></span><span class="tile-title">Tanja's Tacos</span><span class="tile-sub">Reel</span></button>
+        <button class="tile tile-v" type="button" data-ig="DcAangIxwjf" data-platforms="instagram,tiktok,x,youtube"><span class="tile-frame"><span class="tile-empty">Cowrie Coffee</span></span><span class="tile-title">Cowrie Coffee</span><span class="tile-sub">Reel</span></button>
+        <button class="tile tile-v" type="button" data-ig="DZG9iCkRFS_" data-platforms="instagram,tiktok,x,youtube"><span class="tile-frame"><span class="tile-empty">Ki Club Taco Tuesday</span></span><span class="tile-title">Ki Club Taco Tuesday</span><span class="tile-sub">Reel</span></button>
+        <button class="tile tile-v" type="button" data-ig="DcNBtyQRRkF" data-platforms="instagram,tiktok,x,youtube"><span class="tile-frame"><span class="tile-empty">BP Air Tours</span></span><span class="tile-title">BP Air Tours</span><span class="tile-sub">Reel</span></button>
+        </div>
+        <button class="rail-btn prev" type="button" aria-label="Previous videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="rail-btn next" type="button" aria-label="More videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
 
-      <h3 class="sub" id="recaps">Event recaps</h3>
-      <div class="grid grid-4">
-        <button class="tile tile-v" type="button" data-ig="DeiTc1xufpA"><span class="tile-frame"><span class="tile-empty">Empowered Mama Exhibit</span></span><span class="tile-title">Empowered Mama Exhibit</span></button>
-        <button class="tile tile-v" type="button" data-ig="DZJANCEyFfm"><span class="tile-frame"><span class="tile-empty">Fuego Entertainment Music Festival</span></span><span class="tile-title">Fuego Entertainment Music Festival</span></button>
-        <button class="tile tile-v" type="button" data-ig="DdsGJOIBoHz"><span class="tile-frame"><span class="tile-empty">College Culture Hawaii Event</span></span><span class="tile-title">College Culture Hawaii Event</span></button>
-        <button class="tile tile-v" type="button" data-ig="Da3bDx9SHVS"><span class="tile-frame"><span class="tile-empty">House of Art Entertainment</span></span><span class="tile-title">House of Art Entertainment</span></button>
-        <button class="tile tile-v" type="button" data-ig="DFTqjKqSjuA"><span class="tile-frame"><span class="tile-empty">Concert at Wet and Wild Hawaii</span></span><span class="tile-title">Concert at Wet and Wild Hawaii</span></button>
-        <button class="tile tile-v" type="button" data-ig="C2dCjBgL8hh"><span class="tile-frame"><span class="tile-empty">Hip-Hop Concert</span></span><span class="tile-title">Hip-Hop Concert</span></button>
+      <h3 class="sub" id="recaps">Event Recaps</h3>
+      <div class="rail-wrap">
+        <div class="rail rail-v" tabindex="0" aria-label="Event recaps, scroll sideways for more">
+        <button class="tile tile-v" type="button" data-ig="DZJANCEyFfm"><span class="tile-frame"><span class="tile-empty">Fuego Entertainment Music Festival</span></span><span class="tile-title">Fuego Music Festival</span><span class="tile-sub">Event recap</span></button>
+        <button class="tile tile-v" type="button" data-ig="DdsGJOIBoHz"><span class="tile-frame"><span class="tile-empty">College Culture Hawaii Event</span></span><span class="tile-title">College Culture Hawaii</span><span class="tile-sub">Event recap</span></button>
+        <button class="tile tile-v" type="button" data-ig="Da3bDx9SHVS"><span class="tile-frame"><span class="tile-empty">House of Art Entertainment</span></span><span class="tile-title">House of Art</span><span class="tile-sub">Event recap</span></button>
+        <button class="tile tile-v" type="button" data-ig="DeiTc1xufpA"><span class="tile-frame"><span class="tile-empty">Empowered Mama Exhibit</span></span><span class="tile-title">Empowered Mama Exhibit</span><span class="tile-sub">Event recap</span></button>
+        <button class="tile tile-v" type="button" data-ig="DFTqjKqSjuA"><span class="tile-frame"><span class="tile-empty">Concert at Wet and Wild Hawaii</span></span><span class="tile-title">Wet and Wild Concert</span><span class="tile-sub">Event recap</span></button>
+        <button class="tile tile-v" type="button" data-ig="C2dCjBgL8hh"><span class="tile-frame"><span class="tile-empty">Hip-Hop Concert</span></span><span class="tile-title">Hip-Hop Concert</span><span class="tile-sub">Event recap</span></button>
+        <button class="tile tile-span2" type="button" data-ig="DMdvFsrSJQw" data-wide="1"><span class="tile-frame"><span class="tile-empty">Event recap</span></span><span class="tile-title">Event recap</span><span class="tile-sub">Recap film</span></button>
+        </div>
+        <button class="rail-btn prev" type="button" aria-label="Previous videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="rail-btn next" type="button" aria-label="More videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-      <div class="grid grid-3" style="margin-top:clamp(10px,1.4vw,16px)">
-        <button class="tile" type="button" data-ig="DMdvFsrSJQw" data-wide="1"><span class="tile-frame"><span class="tile-empty">Event recap</span></span><span class="tile-title">Event recap</span><span class="tile-sub">Recap film</span></button>
+
+      <h3 class="sub">Video Lead Generation</h3>
+      <div class="rail-wrap">
+        <div class="rail rail-v" tabindex="0" aria-label="Video lead generation ads, scroll sideways for more">
+        <button class="tile tile-v" type="button" data-ig="DgJQ8E_SAo6"><span class="tile-frame"><span class="tile-empty">D.E. Music</span></span><span class="tile-title">D.E. Music</span><span class="tile-sub">Meta ad campaign</span></button>
+        <button class="tile tile-v" type="button" data-ig="DgLh5ppyEvL"><span class="tile-frame"><span class="tile-empty">D.E. Visions Music</span></span><span class="tile-title">D.E. Visions Music</span><span class="tile-sub">Meta ad campaign</span></button>
+        <button class="tile tile-v" type="button" data-ig="DgySZERyIUh"><span class="tile-frame"><span class="tile-empty">Kahua Financial</span></span><span class="tile-title">Kahua Financial</span><span class="tile-sub">Meta ad campaign</span></button>
+        <button class="tile tile-v" type="button" data-ig="Dgqaq29BSPe"><span class="tile-frame"><span class="tile-empty">Mana Mushroom Honey</span></span><span class="tile-title">Mana Mushroom Honey</span><span class="tile-sub">Meta ad campaign</span></button>
+        <button class="tile tile-v" type="button" data-ig="Dg1N6OIyayK"><span class="tile-frame"><span class="tile-empty">General Videography</span></span><span class="tile-title">General Videography</span><span class="tile-sub">Meta ad campaign</span></button>
+        </div>
+        <button class="rail-btn prev" type="button" aria-label="Previous videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="rail-btn next" type="button" aria-label="More videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+
+      <h3 class="sub">Editorials</h3>
+      <div class="rail-wrap">
+        <div class="rail rail-v" tabindex="0" aria-label="Editorials, scroll sideways for more">
+        <button class="tile tile-v" type="button" data-ig="DgvZRvNl1Cy"><span class="tile-frame"><span class="tile-empty">DJ Algrande</span></span><span class="tile-title">DJ Algrande</span><span class="tile-sub">Editorial</span></button>
+        <button class="tile tile-v" type="button" data-ig="Dg3HbpsDTeP"><span class="tile-frame"><span class="tile-empty">DJ New Era</span></span><span class="tile-title">DJ New Era</span><span class="tile-sub">Editorial</span></button>
+        <button class="tile tile-v" type="button" data-ig="DgyMWxCjXvu"><span class="tile-frame"><span class="tile-empty">DJ Viicio</span></span><span class="tile-title">DJ Viicio</span><span class="tile-sub">Editorial</span></button>
+        <button class="tile tile-v" type="button" data-ig="Dg0i8biDVdh"><span class="tile-frame"><span class="tile-empty">Lost In Smoke</span></span><span class="tile-title">Lost In Smoke</span><span class="tile-sub">Editorial</span></button>
+        <button class="tile tile-v" type="button" data-ig="DhKx2--hMz0"><span class="tile-frame"><span class="tile-empty">Slot Receiver</span></span><span class="tile-title">Slot Receiver</span><span class="tile-sub">Editorial</span></button>
+        </div>
+        <button class="rail-btn prev" type="button" aria-label="Previous videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="rail-btn next" type="button" aria-label="More videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+
+      <h3 class="sub">Website Banners</h3>
+      <div class="grid grid-3">
+        <button class="tile" type="button" data-yt="vAAdLYQJdFA">
+          <span class="tile-frame"><img src="assets/thumbs/vAAdLYQJdFA.jpg" alt="" loading="lazy"></span>
+          <span class="tile-title">Captured Imagery</span><span class="tile-sub">Website banner video</span>
+        </button>
       </div>
     </section>
 
@@ -842,6 +973,18 @@
   dlg.addEventListener('close', function () { frame.innerHTML = ''; if (!userPaused) tryPlay(); });
 
 
+
+  // ---- Horizontal scroll rows: arrows step one video at a time and hide at the ends ----
+  document.querySelectorAll('.rail-wrap').forEach(function (w) {
+    var r = w.querySelector('.rail'), prev = w.querySelector('.prev'), next = w.querySelector('.next');
+    function step() { var t = r.querySelector('.tile'); return t ? t.getBoundingClientRect().width + 16 : r.clientWidth * .8; }
+    function sync() { prev.hidden = r.scrollLeft < 8; next.hidden = r.scrollLeft + r.clientWidth >= r.scrollWidth - 8; }
+    prev.addEventListener('click', function () { r.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    next.addEventListener('click', function () { r.scrollBy({ left: step(), behavior: 'smooth' }); });
+    r.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); } if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); } });
+    r.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); window.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+    setTimeout(sync, 60);
+  });
 
   // ---- Platform icon (YouTube / Instagram) to the right of every video title ----
   var PLAT = {"instagram": "<svg class=\"plat\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"Instagram\"><path fill=\"#E4405F\" d=\"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077\"/></svg>", "youtube": "<svg class=\"plat\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"YouTube\"><path fill=\"#FF0000\" d=\"M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z\"/></svg>", "tiktok": "<svg class=\"plat\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"TikTok\"><path fill=\"#FFFFFF\" d=\"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z\"/></svg>", "x": "<svg class=\"plat\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"X\"><path fill=\"#FFFFFF\" d=\"M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z\"/></svg>"};
